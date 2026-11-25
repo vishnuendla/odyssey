@@ -11,18 +11,12 @@ import CommentThread from '@/components/comments/CommentThread';
 import { useJournal } from '@/contexts/JournalContext';
 
 import Navbar from '@/components/layout/Navbar';
-import {
-  Card,
-  CardContent,
-  CardFooter,
-} from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import {
   Bookmark,
   BookOpen,
   Calendar,
-  Clock,
   Edit,
   Globe,
   MapPin,
@@ -290,8 +284,11 @@ const JournalView = () => {
   }
 
   const isOwner = user?.id === journal.userId;
-  const formattedDate = new Date(journal.createdAt).toLocaleDateString();
-  const formattedTime = new Date(journal.createdAt).toLocaleTimeString();
+  const formattedDate = new Date(journal.createdAt).toLocaleDateString(undefined, {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  });
   // ~200 words per minute is the usual guide for prose.
   const wordCount = journal.content.trim().split(/\s+/).filter(Boolean).length;
   const readingMinutes = Math.max(1, Math.round(wordCount / 200));
@@ -357,7 +354,6 @@ const JournalView = () => {
                   <AvatarFallback>{authorName.charAt(0)}</AvatarFallback>
                 </Avatar>
                 <span>
-                  By:{' '}
                   <Link to={`/users/${journal.userId}`} className="font-medium text-foreground hover:text-primary">
                     {authorName}
                   </Link>
@@ -371,10 +367,6 @@ const JournalView = () => {
               <div className="flex items-center gap-1.5">
                 <Calendar className="h-4 w-4" />
                 <span>{formattedDate}</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <Clock className="h-4 w-4" />
-                <span>{formattedTime}</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <BookOpen className="h-4 w-4" />
@@ -408,43 +400,43 @@ const JournalView = () => {
               </div>
             )}
 
-            <Card className="mt-8 overflow-hidden">
+            <div className="mt-8">
               {journal.images && journal.images.length > 0 && (
-                <div className="w-full h-64 sm:h-80 md:h-96 overflow-hidden border-b bg-secondary">
+                <div className="mb-8 overflow-hidden rounded-2xl border border-border/70 bg-secondary" style={{ boxShadow: 'var(--shadow-card)' }}>
                   <img
                     src={journal.images[0]}
                     alt={journal.title}
                     loading="eager"
                     decoding="async"
-                    className="w-full h-full object-cover"
+                    className="h-64 w-full object-cover sm:h-80 md:h-[26rem]"
                   />
                 </div>
               )}
-              <CardContent className="p-5 sm:p-8">
-                <div className="prose prose-neutral dark:prose-invert max-w-none prose-lg prose-p:leading-8 prose-a:text-primary">
-                  {journal.content.split('\n').map((paragraph, index) => (
-                    <p key={index} className="mb-4">{paragraph}</p>
+
+              <div className="prose prose-neutral dark:prose-invert max-w-none prose-lg prose-p:leading-8 prose-a:text-primary">
+                {journal.content.split('\n').map((paragraph, index) => (
+                  <p key={index} className="mb-4">{paragraph}</p>
+                ))}
+              </div>
+
+              {journal.images && journal.images.length > 1 && (
+                <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
+                  {journal.images.slice(1).map((image, index) => (
+                    <div key={index} className="aspect-square overflow-hidden rounded-xl border border-border/70 bg-secondary">
+                      <img
+                        src={image}
+                        alt={`${journal.title} - ${index + 2}`}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
                   ))}
                 </div>
+              )}
 
-                {journal.images && journal.images.length > 1 && (
-                  <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
-                    {journal.images.slice(1).map((image, index) => (
-                      <div key={index} className="aspect-square overflow-hidden rounded-xl border bg-secondary">
-                        <img
-                          src={image}
-                          alt={`${journal.title} - ${index + 2}`}
-                          loading="lazy"
-                          decoding="async"
-                          className="w-full h-full object-cover"
-                        />
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </CardContent>
-              <CardFooter className="justify-between gap-4 border-t bg-secondary/40 px-5 py-4 sm:px-8">
-                <div className="flex flex-wrap items-center gap-1">
+              <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-border/70 pt-5">
+                <div className="flex flex-wrap items-center gap-1.5">
                   {REACTIONS.map((reaction) => {
                     const count = journal.reactions.find((entry) => entry.type === reaction.type)?.count ?? 0;
                     const active = journal.userReactions?.includes(reaction.type) ?? false;
@@ -453,7 +445,8 @@ const JournalView = () => {
                         key={reaction.type}
                         variant={active ? 'secondary' : 'ghost'}
                         size="sm"
-                        className="flex items-center gap-1.5"
+                        className="flex items-center gap-1.5 rounded-full border border-transparent data-[active=true]:border-border"
+                        data-active={active}
                         aria-pressed={active}
                         aria-label={`${reaction.label}${count > 0 ? `, ${count}` : ''}`}
                         title={active ? `Remove ${reaction.label.toLowerCase()}` : reaction.label}
@@ -479,12 +472,12 @@ const JournalView = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      <MapPin className="h-4 w-4 mr-1.5" /> View on Map
+                      <MapPin className="mr-1.5 h-4 w-4" /> View on Map
                     </a>
                   </Button>
                 )}
-              </CardFooter>
-            </Card>
+              </div>
+            </div>
           </article>
 
           <CommentThread

@@ -1,4 +1,3 @@
-import { Icons } from '@/components/shared/Icons';
 import { cn } from '@/lib/utils';
 
 type ContentLoaderProps = {
@@ -24,7 +23,7 @@ export default function ContentLoader({ label = 'Loading…', className }: Conte
         className
       )}
     >
-      <Icons.spinner className="h-5 w-5 animate-spin" aria-hidden="true" />
+      <div className="route-loader" aria-hidden="true" />
       <span>{label}</span>
     </div>
   );

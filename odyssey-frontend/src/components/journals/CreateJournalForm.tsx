@@ -500,7 +500,7 @@ const CreateJournalForm = () => {
                   </div>
                 ))}
                 {uploadedFiles.length < MAX_FILES_PER_UPLOAD && (
-                  <label className="aspect-square border-2 border-dashed rounded-md flex items-center justify-center cursor-pointer hover:bg-accent/50 transition-colors">
+                  <label className="aspect-square border-2 border-dashed rounded-xl flex items-center justify-center cursor-pointer hover:bg-secondary/70 transition-colors">
                     <input
                       type="file"
                       accept="image/jpeg,image/png,image/gif,image/webp"

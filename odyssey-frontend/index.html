@@ -9,7 +9,7 @@
       name="description"
       content="Odyssey is a travel journaling platform. Write rich journal entries with photos and places, browse other travellers' stories, and see every journey on an interactive map."
     />
-    <meta name="theme-color" content="#0D7C8C" />
+    <meta name="theme-color" content="#F8F7F4" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -40,17 +40,23 @@
     />
     <meta name="twitter:image" content="/assets/odyssey-mark.png" />
     <script>
-      // Apply the saved theme before the first paint to avoid a flash.
+      // Apply the saved theme and palette before the first paint to avoid a flash.
       (function () {
         try {
-          var theme = localStorage.getItem('odyssey-theme');
-          if (theme !== 'light' && theme !== 'dark') {
-            theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          var pref = localStorage.getItem('odyssey-theme');
+          var resolved = (pref === 'light' || pref === 'dark')
+            ? pref
+            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          var palette = localStorage.getItem('odyssey-palette');
+          if (palette !== 'atlas' && palette !== 'pine' && palette !== 'ink') {
+            palette = 'atlas';
           }
-          document.documentElement.classList.add(theme);
-          document.documentElement.style.colorScheme = theme;
+          document.documentElement.classList.add(resolved);
+          document.documentElement.style.colorScheme = resolved;
+          document.documentElement.dataset.palette = palette;
         } catch (e) {
           document.documentElement.classList.add('light');
+          document.documentElement.dataset.palette = 'atlas';
         }
       })();
     </script>

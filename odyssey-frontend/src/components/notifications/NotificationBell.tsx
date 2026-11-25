@@ -107,7 +107,7 @@ export default function NotificationBell() {
                     key={item.id}
                     to={href}
                     onClick={() => { setOpen(false); if (!item.read) notificationApi.markRead(item.id).catch(() => undefined); }}
-                    className={`block px-4 py-3 text-sm hover:bg-accent ${item.read ? '' : 'bg-primary/5'}`}
+                    className={`block px-4 py-3 text-sm transition-colors hover:bg-secondary/70 ${item.read ? '' : 'bg-primary/5'}`}
                   >
                     <p className="leading-snug">{item.message || 'New activity on your account.'}</p>
                     <p className="mt-1 text-xs text-muted-foreground">

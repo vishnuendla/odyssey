@@ -8,16 +8,17 @@ import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
-import { useTheme } from '@/contexts/ThemeContext';
+import { THEME_PALETTES, useTheme } from '@/contexts/ThemeContext';
 import { ThemeMode } from '@/types';
-import { Check, Moon, Sun, UserRound, Shield, LogOut, Trash2, MailWarning, Loader2 } from 'lucide-react';
+import { Check, MapPin, Monitor, Moon, Sun, UserRound, Shield, LogOut, Trash2, MailWarning, Loader2 } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useToast } from '@/hooks/use-toast';
 import { authApi } from '@/services/api';
+import { cn } from '@/lib/utils';
 
 const Settings = () => {
   const { user, isLoading, logout, clearSession } = useAuth();
-  const { theme, setTheme } = useTheme();
+  const { theme, palette, setTheme, setPalette } = useTheme();
   const navigate = useNavigate();
   const { toast } = useToast();
 
@@ -33,9 +34,10 @@ const Settings = () => {
     }
   }, [user, isLoading, navigate]);
 
-  const themeOptions: { value: ThemeMode; label: string; icon: React.ReactNode }[] = [
-    { value: 'light', label: 'Light', icon: <Sun className="h-4 w-4" /> },
-    { value: 'dark', label: 'Dark', icon: <Moon className="h-4 w-4" /> },
+  const themeOptions: { value: ThemeMode; label: string; hint: string; icon: React.ReactNode }[] = [
+    { value: 'light', label: 'Light', hint: 'Bright paper for daytime reading', icon: <Sun className="h-4 w-4" /> },
+    { value: 'dark', label: 'Dark', hint: 'Low-glare charcoal for night', icon: <Moon className="h-4 w-4" /> },
+    { value: 'system', label: 'System', hint: 'Match your device setting', icon: <Monitor className="h-4 w-4" /> },
   ];
 
   const handleDeleteAccount = async (event: React.FormEvent) => {
@@ -73,48 +75,131 @@ const Settings = () => {
             <TabsTrigger value="account">Account</TabsTrigger>
           </TabsList>
 
-          <TabsContent value="appearance" className="space-y-4">
+          <TabsContent value="appearance" className="space-y-6">
             <Card>
               <CardHeader>
-                <CardTitle>Theme</CardTitle>
-                <CardDescription>Customize how Odyssey looks on your device.</CardDescription>
+                <CardTitle>Colour mode</CardTitle>
+                <CardDescription>Choose whether Odyssey uses light, dark, or your system appearance.</CardDescription>
               </CardHeader>
               <CardContent className="p-5 pt-0">
-                <div className="settings-row">
-                  <div className="settings-row-label">
-                    <span className="settings-row-title">Colour mode</span>
-                    <span className="settings-row-description">
-                      Choose the appearance Odyssey uses in this browser.
-                    </span>
-                  </div>
-                  <div className="settings-row-control" role="group" aria-label="Theme">
-                    {themeOptions.map((option) => (
-                      <Button
+                <div className="grid gap-3 sm:grid-cols-3" role="radiogroup" aria-label="Colour mode">
+                  {themeOptions.map((option) => {
+                    const selected = theme === option.value;
+                    return (
+                      <button
                         key={option.value}
-                        variant={theme === option.value ? 'default' : 'outline'}
-                        size="sm"
+                        type="button"
+                        role="radio"
+                        aria-checked={selected}
                         onClick={() => setTheme(option.value)}
-                        aria-pressed={theme === option.value}
-                        className="gap-2"
+                        className={cn(
+                          'flex flex-col items-start gap-3 rounded-xl border p-3.5 text-left transition-colors',
+                          selected
+                            ? 'border-primary bg-primary/5 ring-1 ring-primary'
+                            : 'border-border bg-card hover:bg-secondary/60'
+                        )}
                       >
-                        {option.icon}
-                        <span>{option.label}</span>
-                        {theme === option.value && <Check className="h-4 w-4" />}
-                      </Button>
-                    ))}
-                  </div>
+                        <div className="flex w-full items-center justify-between">
+                          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-secondary text-foreground">
+                            {option.icon}
+                          </span>
+                          {selected && <Check className="h-4 w-4 text-primary" aria-hidden="true" />}
+                        </div>
+                        <div>
+                          <div className="text-sm font-semibold">{option.label}</div>
+                          <div className="mt-0.5 text-xs text-muted-foreground">{option.hint}</div>
+                        </div>
+                      </button>
+                    );
+                  })}
                 </div>
               </CardContent>
             </Card>
 
             <Card>
               <CardHeader>
-                <CardTitle>About appearance settings</CardTitle>
-                <CardDescription>
-                  Theme is saved in this browser. Other appearance and notification preferences are
-                  not available yet, so they are not shown here.
-                </CardDescription>
+                <CardTitle>Palette</CardTitle>
+                <CardDescription>Pick the paper tone and accent colours used across the whole app.</CardDescription>
               </CardHeader>
+              <CardContent className="space-y-5 p-5 pt-0">
+                <div className="grid gap-3 sm:grid-cols-3" role="radiogroup" aria-label="Color palette">
+                  {THEME_PALETTES.map((item) => {
+                    const selected = palette === item.id;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        role="radio"
+                        aria-checked={selected}
+                        onClick={() => setPalette(item.id)}
+                        className={cn(
+                          'flex flex-col items-start gap-3 rounded-xl border p-3.5 text-left transition-colors',
+                          selected
+                            ? 'border-primary bg-primary/5 ring-1 ring-primary'
+                            : 'border-border bg-card hover:bg-secondary/60'
+                        )}
+                      >
+                        <div className="flex w-full items-center justify-between">
+                          <div className="flex items-center gap-1.5">
+                            <span
+                              className="h-5 w-5 rounded-full border border-black/10"
+                              style={{ backgroundColor: item.swatches.bgLight }}
+                              title="Light paper"
+                            />
+                            <span
+                              className="h-5 w-5 rounded-full border border-white/15"
+                              style={{ backgroundColor: item.swatches.bgDark }}
+                              title="Dark canvas"
+                            />
+                            <span
+                              className="h-5 w-5 rounded-full"
+                              style={{ backgroundColor: item.swatches.primary }}
+                              title="Primary"
+                            />
+                            <span
+                              className="h-5 w-5 rounded-full"
+                              style={{ backgroundColor: item.swatches.accent }}
+                              title="Accent"
+                            />
+                          </div>
+                          {selected && <Check className="h-4 w-4 text-primary" aria-hidden="true" />}
+                        </div>
+                        <div>
+                          <div className="text-sm font-semibold">{item.label}</div>
+                          <div className="mt-0.5 text-xs text-muted-foreground">{item.description}</div>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Live preview */}
+                <div className="rounded-xl border border-border/80 bg-background p-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="space-y-1">
+                      <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                        <span className="inline-flex items-center gap-1 font-medium text-accent">
+                          <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                          Kyoto, Japan
+                        </span>
+                        <span>·</span>
+                        <span>4 min read</span>
+                      </div>
+                      <p className="font-display text-base font-semibold">
+                        Morning mist along the Philosopher’s Path
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="rounded-full bg-secondary px-2.5 py-0.5 text-xs font-medium text-secondary-foreground">
+                        #autumn
+                      </span>
+                      <span className="rounded-xl bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground">
+                        Read story
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
             </Card>
           </TabsContent>
 

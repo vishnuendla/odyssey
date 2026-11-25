@@ -305,7 +305,7 @@ const ExplorePage = () => {
                 className={`rounded-full border px-3 py-1 text-sm transition-colors ${
                   tagFilter === tag
                     ? 'border-primary bg-primary text-primary-foreground'
-                    : 'bg-card hover:bg-accent'
+                    : 'bg-card hover:bg-secondary hover:text-secondary-foreground'
                 }`}
               >
                 #{tag}

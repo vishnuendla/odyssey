@@ -82,7 +82,6 @@ const JournalCard = memo(({
             aspectRatio={masonry ? 'auto' : 'landscape'}
             className={`object-cover w-full ${masonry ? 'h-auto' : 'h-full'}`}
           />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 to-transparent" />
           <Button
             type="button"
             variant="secondary"
@@ -95,10 +94,13 @@ const JournalCard = memo(({
             <Bookmark className={`h-4 w-4 ${bookmarked ? 'fill-current text-primary' : ''}`} />
           </Button>
           {journal.location && masonry && (
-            <div className="absolute bottom-3 left-3 z-10 flex items-center gap-1 rounded-full bg-black/50 px-2.5 py-1 text-xs text-white backdrop-blur-sm">
-              <MapPin className="h-3 w-3" />
-              <span className="max-w-[180px] truncate">{journal.location.name}</span>
-            </div>
+            <>
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+              <div className="absolute bottom-3 left-3 z-10 flex items-center gap-1 rounded-full bg-black/50 px-2.5 py-1 text-xs text-white backdrop-blur-sm">
+                <MapPin className="h-3 w-3" />
+                <span className="max-w-[180px] truncate">{journal.location.name}</span>
+              </div>
+            </>
           )}
         </div>
 
@@ -120,7 +122,7 @@ const JournalCard = memo(({
               </div>
             )}
             <div className="min-w-0">
-              <p className="truncate text-sm font-medium">By: {userName}</p>
+              <p className="truncate text-sm font-medium">{userName}</p>
               <p className="text-xs text-muted-foreground">
                 {formatDistanceToNow(new Date(journal.createdAt), { addSuffix: true })}
               </p>
@@ -131,7 +133,7 @@ const JournalCard = memo(({
             {journal.title}
           </h3>
 
-          <p className="mt-1.5 text-sm leading-6 text-muted-foreground line-clamp-1">
+          <p className="mt-1.5 text-sm leading-6 text-muted-foreground line-clamp-2">
             {journal.content}
           </p>
 

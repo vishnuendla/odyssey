@@ -21,7 +21,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Card, CardContent } from '@/components/ui/card';
 import { Camera, MapPin, Mail, Calendar, Check, X, BookOpen, Globe, Camera as CameraIcon, FileText, Route, Tag } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
-import { authApi, journalApi, statsApi } from '@/services/api';
+import { authApi, statsApi } from '@/services/api';
 import type { UserStats } from '@/types';
 import { useEffect, useState } from 'react';
 
@@ -38,21 +38,7 @@ const Profile = () => {
   const { user, isLoading, updateUser } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
-  const [JournalsCount, setDemoJournals] = useState<number>(0);
   const [stats, setStats] = useState<UserStats | null>(null);
-
-  useEffect(() => {
-    const fetchJournals = async () => {
-      try {
-          const data = await journalApi.getUserJournals();
-          setDemoJournals(data.length);
-      } catch (error) {
-        console.error('Error fetching journals:', error);
-      }
-    };
-
-    fetchJournals();
-  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -201,12 +187,6 @@ const Profile = () => {
                   {watchedBio}
                 </p>
               )}
-
-              <p className="mt-3 text-sm text-muted-foreground">
-                {JournalsCount === 0 && <span>No journals created</span>}
-                {JournalsCount === 1 && <span>{JournalsCount} journal created</span>}
-                {JournalsCount > 1 && <span>{JournalsCount} journals created</span>}
-              </p>
             </div>
           </div>
         </section>
@@ -219,7 +199,7 @@ const Profile = () => {
                 Everything you have written, mapped and photographed
               </p>
             </div>
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
               {[
                 { icon: BookOpen, label: 'Journals', value: stats.journals.toLocaleString() },
                 { icon: Globe, label: 'Countries', value: stats.countries.toLocaleString() },

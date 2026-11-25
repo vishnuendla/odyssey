@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { Moon, Sun } from 'lucide-react';
+import { Check, Monitor, Moon, Sun } from 'lucide-react';
 import LogoMark from '@/components/brand/LogoMark';
 import { useAuth } from '@/contexts/AuthContext';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -13,31 +13,38 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { useTheme } from '@/contexts/ThemeContext';
+import { THEME_PALETTES, useTheme } from '@/contexts/ThemeContext';
+import type { ThemeMode } from '@/types';
 import EmailVerificationBanner from '@/components/auth/EmailVerificationBanner';
 import NotificationBell from '@/components/notifications/NotificationBell';
 
 import { cn } from '@/lib/utils';
 
 const desktopPill = ({ isActive }: { isActive: boolean }) =>
-  cn('nav-pill-link', isActive && 'bg-secondary text-foreground shadow-sm');
+  cn('nav-pill-link', isActive && 'bg-secondary text-foreground');
 
 const mobileLink = ({ isActive }: { isActive: boolean }) =>
   `block rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
     isActive ? 'bg-primary/10 text-primary' : 'text-foreground hover:bg-secondary'
   }`;
 
+const MODE_OPTIONS: Array<{ value: ThemeMode; label: string; icon: typeof Sun }> = [
+  { value: 'light', label: 'Light', icon: Sun },
+  { value: 'dark', label: 'Dark', icon: Moon },
+  { value: 'system', label: 'System', icon: Monitor },
+];
+
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const { user, isAuthenticated, logout } = useAuth();
-  const { theme, toggleTheme } = useTheme();
+  const { theme, resolvedTheme, palette, setTheme, setPalette } = useTheme();
 
   return (
     <>
     <nav className="sticky top-0 z-50 border-b border-border/60 bg-background/85 backdrop-blur-xl supports-[backdrop-filter]:bg-background/75">
       <div className="relative mx-auto flex h-[4.25rem] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <div className="flex items-center">
-          <Link to="/" className="flex-shrink-0 flex items-center" aria-label="Odyssey home">
+          <Link to="/" className="flex flex-shrink-0 items-center" aria-label="Odyssey home">
             <LogoMark className="h-7 w-7" />
             <span className="ml-2 font-display text-lg font-semibold tracking-tight">Odyssey</span>
           </Link>
@@ -55,13 +62,15 @@ export default function Navbar() {
             <NavLink to="/map" className={desktopPill}>
               Map
             </NavLink>
-            <NavLink to="/timeline" className={desktopPill}>
-              Timeline
-            </NavLink>
             {isAuthenticated ? (
-              <NavLink to="/journals" className={desktopPill}>
-                Journals
-              </NavLink>
+              <>
+                <NavLink to="/timeline" className={desktopPill}>
+                  Timeline
+                </NavLink>
+                <NavLink to="/journals" className={desktopPill}>
+                  Journals
+                </NavLink>
+              </>
             ) : null}
           </div>
         </div>
@@ -123,17 +132,68 @@ export default function Navbar() {
             </div>
           )}
 
-          <Button
-            variant="ghost"
-            size="icon"
-            className="h-9 w-9"
-            onClick={toggleTheme}
-            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-          >
-            {theme === 'dark' ? <Moon className="h-5 w-5" aria-hidden="true" /> : <Sun className="h-5 w-5" aria-hidden="true" />}
-          </Button>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="hidden h-9 w-9 md:inline-flex"
+                aria-label="Appearance and theme"
+              >
+                {resolvedTheme === 'dark' ? (
+                  <Moon className="h-4 w-4" aria-hidden="true" />
+                ) : (
+                  <Sun className="h-4 w-4" aria-hidden="true" />
+                )}
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent className="w-52" align="end">
+              <DropdownMenuLabel className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                Appearance
+              </DropdownMenuLabel>
+              {MODE_OPTIONS.map(({ value, label, icon: Icon }) => (
+                <DropdownMenuItem
+                  key={value}
+                  onClick={() => setTheme(value)}
+                  className="justify-between"
+                >
+                  <span className="flex items-center gap-2">
+                    <Icon className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
+                    {label}
+                  </span>
+                  {theme === value && <Check className="h-4 w-4 text-primary" />}
+                </DropdownMenuItem>
+              ))}
+              <DropdownMenuSeparator />
+              <DropdownMenuLabel className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                Palette
+              </DropdownMenuLabel>
+              {THEME_PALETTES.map((item) => (
+                <DropdownMenuItem
+                  key={item.id}
+                  onClick={() => setPalette(item.id)}
+                  className="justify-between"
+                >
+                  <span className="flex items-center gap-2">
+                    <span className="flex -space-x-1">
+                      <span
+                        className="h-3.5 w-3.5 rounded-full border border-border"
+                        style={{ backgroundColor: item.swatches.primary }}
+                      />
+                      <span
+                        className="h-3.5 w-3.5 rounded-full border border-border"
+                        style={{ backgroundColor: item.swatches.accent }}
+                      />
+                    </span>
+                    {item.label}
+                  </span>
+                  {palette === item.id && <Check className="h-4 w-4 text-primary" />}
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
 
-          {/* Mobile menu button — morphing hamburger (Uiverse.io galaxy) */}
+          {/* Mobile menu button — morphing hamburger */}
           <div className="flex items-center pl-1 md:hidden">
             <label className="nav-burger" aria-label="Toggle menu">
               <input
@@ -207,16 +267,48 @@ export default function Navbar() {
               </div>
             )}
 
-            <div className="px-3 py-2">
-              <Button
-                variant="ghost"
-                className="w-full justify-start"
-                onClick={toggleTheme}
-                aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-              >
-                {theme === 'dark' ? <Moon className="h-5 w-5" aria-hidden="true" /> : <Sun className="h-5 w-5" aria-hidden="true" />}
-                <span className="ml-2">{theme === 'dark' ? 'Dark Mode' : 'Light Mode'}</span>
-              </Button>
+            <div className="mt-2 space-y-2 border-t border-border/60 px-3 pt-3">
+              <div className="grid grid-cols-3 gap-1 rounded-xl bg-secondary/70 p-1">
+                {MODE_OPTIONS.map(({ value, label, icon: Icon }) => (
+                  <button
+                    key={value}
+                    type="button"
+                    onClick={() => setTheme(value)}
+                    aria-pressed={theme === value}
+                    className={cn(
+                      'flex items-center justify-center gap-1.5 rounded-lg py-1.5 text-xs font-medium transition-colors',
+                      theme === value
+                        ? 'bg-card text-foreground shadow-sm'
+                        : 'text-muted-foreground hover:text-foreground'
+                    )}
+                  >
+                    <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                    {label}
+                  </button>
+                ))}
+              </div>
+              <div className="flex items-center gap-2">
+                {THEME_PALETTES.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setPalette(item.id)}
+                    aria-pressed={palette === item.id}
+                    className={cn(
+                      'flex flex-1 items-center justify-center gap-1.5 rounded-lg border px-2 py-1.5 text-xs font-medium transition-colors',
+                      palette === item.id
+                        ? 'border-primary bg-primary/10 text-foreground'
+                        : 'border-border/70 bg-card text-muted-foreground hover:text-foreground'
+                    )}
+                  >
+                    <span
+                      className="h-2.5 w-2.5 rounded-full"
+                      style={{ backgroundColor: item.swatches.primary }}
+                    />
+                    {item.label}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         </div>

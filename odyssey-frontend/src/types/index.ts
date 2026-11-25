@@ -121,7 +121,9 @@ export interface AdminStats {
   openReports: number;
 }
 
-export type ThemeMode = 'light' | 'dark';
+export type ThemeMode = 'light' | 'dark' | 'system';
+export type ResolvedTheme = 'light' | 'dark';
+export type ThemePalette = 'atlas' | 'pine' | 'ink';
 
 export interface GeocodingResult {
   formatted: string;
