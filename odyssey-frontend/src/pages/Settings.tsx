@@ -8,7 +8,7 @@ import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
-import { THEME_PALETTES, useTheme } from '@/contexts/ThemeContext';
+import { THEME_FONTS, THEME_PALETTES, useTheme } from '@/contexts/ThemeContext';
 import { ThemeMode } from '@/types';
 import { Check, MapPin, Monitor, Moon, Sun, UserRound, Shield, LogOut, Trash2, MailWarning, Loader2 } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -18,7 +18,7 @@ import { cn } from '@/lib/utils';
 
 const Settings = () => {
   const { user, isLoading, logout, clearSession } = useAuth();
-  const { theme, palette, setTheme, setPalette } = useTheme();
+  const { theme, palette, font, setTheme, setPalette, setFont } = useTheme();
   const navigate = useNavigate();
   const { toast } = useToast();
 
@@ -172,6 +172,52 @@ const Settings = () => {
                     );
                   })}
                 </div>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle>Typography</CardTitle>
+                <CardDescription>Choose the heading and reading font pairing used across journals and navigation.</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-5 p-5 pt-0">
+                <div className="grid gap-3 sm:grid-cols-3" role="radiogroup" aria-label="Font pairing">
+                  {THEME_FONTS.map((item) => {
+                    const selected = font === item.id;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        role="radio"
+                        aria-checked={selected}
+                        onClick={() => setFont(item.id)}
+                        className={cn(
+                          'flex flex-col items-start gap-2.5 rounded-xl border p-3.5 text-left transition-colors',
+                          selected
+                            ? 'border-primary bg-primary/5 ring-1 ring-primary'
+                            : 'border-border bg-card hover:bg-secondary/60'
+                        )}
+                      >
+                        <div className="flex w-full items-center justify-between">
+                          <span
+                            className="text-xl font-semibold leading-none"
+                            style={{ fontFamily: item.displayFamily }}
+                          >
+                            Odyssey
+                          </span>
+                          {selected && <Check className="h-4 w-4 text-primary" aria-hidden="true" />}
+                        </div>
+                        <div>
+                          <div className="text-sm font-semibold">{item.label}</div>
+                          <div className="text-xs font-medium text-muted-foreground" style={{ fontFamily: item.sansFamily }}>
+                            {item.pairing}
+                          </div>
+                          <div className="mt-1 text-xs text-muted-foreground">{item.description}</div>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
 
                 {/* Live preview */}
                 <div className="rounded-xl border border-border/80 bg-background p-4">
@@ -187,6 +233,9 @@ const Settings = () => {
                       </div>
                       <p className="font-display text-base font-semibold">
                         Morning mist along the Philosopher’s Path
+                      </p>
+                      <p className="text-xs text-muted-foreground">
+                        Stone bridges, temple lanterns, and quiet canals before sunrise.
                       </p>
                     </div>
                     <div className="flex items-center gap-2">

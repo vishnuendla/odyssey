@@ -1,5 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import { ResolvedTheme, ThemeMode, ThemePalette } from '../types';
+import { FontPreset, ResolvedTheme, ThemeMode, ThemePalette } from '../types';
 
 export interface ThemePaletteMeta {
   id: ThemePalette;
@@ -49,17 +49,56 @@ export const THEME_PALETTES: ThemePaletteMeta[] = [
   },
 ];
 
+export interface FontPresetMeta {
+  id: FontPreset;
+  label: string;
+  pairing: string;
+  description: string;
+  displayFamily: string;
+  sansFamily: string;
+}
+
+export const THEME_FONTS: FontPresetMeta[] = [
+  {
+    id: 'editorial',
+    label: 'Editorial',
+    pairing: 'Newsreader + Inter',
+    description: 'Crisp magazine serif headings with clean UI body',
+    displayFamily: '"Newsreader", Georgia, serif',
+    sansFamily: '"Inter", system-ui, sans-serif',
+  },
+  {
+    id: 'modern',
+    label: 'Modern',
+    pairing: 'Plus Jakarta Sans + Inter',
+    description: 'Clean geometric sans-serif throughout',
+    displayFamily: '"Plus Jakarta Sans", system-ui, sans-serif',
+    sansFamily: '"Inter", system-ui, sans-serif',
+  },
+  {
+    id: 'fieldbook',
+    label: 'Fieldbook',
+    pairing: 'Lora + Source Sans 3',
+    description: 'Warm literary serif paired with humanist sans',
+    displayFamily: '"Lora", Georgia, serif',
+    sansFamily: '"Source Sans 3", system-ui, sans-serif',
+  },
+];
+
 interface ThemeContextType {
   theme: ThemeMode;
   resolvedTheme: ResolvedTheme;
   palette: ThemePalette;
+  font: FontPreset;
   setTheme: (theme: ThemeMode) => void;
   setPalette: (palette: ThemePalette) => void;
+  setFont: (font: FontPreset) => void;
   toggleTheme: () => void;
 }
 
 const THEME_STORAGE_KEY = 'odyssey-theme';
 const PALETTE_STORAGE_KEY = 'odyssey-palette';
+const FONT_STORAGE_KEY = 'odyssey-font';
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
@@ -94,10 +133,20 @@ const initialPalette = (): ThemePalette => {
   return 'atlas';
 };
 
+const initialFont = (): FontPreset => {
+  if (typeof window === 'undefined') return 'editorial';
+  const stored = window.localStorage.getItem(FONT_STORAGE_KEY);
+  if (stored === 'editorial' || stored === 'modern' || stored === 'fieldbook') {
+    return stored;
+  }
+  return 'editorial';
+};
+
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [theme, setThemeState] = useState<ThemeMode>(initialTheme);
   const [systemTheme, setSystemTheme] = useState<ResolvedTheme>(getSystemTheme);
   const [palette, setPaletteState] = useState<ThemePalette>(initialPalette);
+  const [font, setFontState] = useState<FontPreset>(initialFont);
 
   useEffect(() => {
     const media = window.matchMedia?.('(prefers-color-scheme: dark)');
@@ -117,9 +166,11 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     root.classList.add(resolvedTheme);
     root.style.colorScheme = resolvedTheme;
     root.dataset.palette = palette;
+    root.dataset.font = font;
 
     window.localStorage.setItem(THEME_STORAGE_KEY, theme);
     window.localStorage.setItem(PALETTE_STORAGE_KEY, palette);
+    window.localStorage.setItem(FONT_STORAGE_KEY, font);
 
     const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
     if (meta) {
@@ -128,7 +179,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         meta.content = resolvedTheme === 'dark' ? active.swatches.bgDark : active.swatches.bgLight;
       }
     }
-  }, [theme, resolvedTheme, palette]);
+  }, [theme, resolvedTheme, palette, font]);
 
   const setTheme = useCallback((next: ThemeMode) => {
     setThemeState(next);
@@ -136,6 +187,10 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const setPalette = useCallback((next: ThemePalette) => {
     setPaletteState(next);
+  }, []);
+
+  const setFont = useCallback((next: FontPreset) => {
+    setFontState(next);
   }, []);
 
   const toggleTheme = useCallback(() => {
@@ -146,7 +201,9 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   }, []);
 
   return (
-    <ThemeContext.Provider value={{ theme, resolvedTheme, palette, setTheme, setPalette, toggleTheme }}>
+    <ThemeContext.Provider
+      value={{ theme, resolvedTheme, palette, font, setTheme, setPalette, setFont, toggleTheme }}
+    >
       {children}
     </ThemeContext.Provider>
   );

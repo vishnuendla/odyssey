@@ -124,6 +124,7 @@ export interface AdminStats {
 export type ThemeMode = 'light' | 'dark' | 'system';
 export type ResolvedTheme = 'light' | 'dark';
 export type ThemePalette = 'atlas' | 'pine' | 'ink';
+export type FontPreset = 'editorial' | 'modern' | 'fieldbook';
 
 export interface GeocodingResult {
   formatted: string;

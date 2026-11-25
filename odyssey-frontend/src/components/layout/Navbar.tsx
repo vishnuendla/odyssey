@@ -13,7 +13,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { THEME_PALETTES, useTheme } from '@/contexts/ThemeContext';
+import { THEME_FONTS, THEME_PALETTES, useTheme } from '@/contexts/ThemeContext';
 import type { ThemeMode } from '@/types';
 import EmailVerificationBanner from '@/components/auth/EmailVerificationBanner';
 import NotificationBell from '@/components/notifications/NotificationBell';
@@ -37,7 +37,7 @@ const MODE_OPTIONS: Array<{ value: ThemeMode; label: string; icon: typeof Sun }>
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const { user, isAuthenticated, logout } = useAuth();
-  const { theme, resolvedTheme, palette, setTheme, setPalette } = useTheme();
+  const { theme, resolvedTheme, palette, font, setTheme, setPalette, setFont } = useTheme();
 
   return (
     <>
@@ -190,6 +190,28 @@ export default function Navbar() {
                   {palette === item.id && <Check className="h-4 w-4 text-primary" />}
                 </DropdownMenuItem>
               ))}
+              <DropdownMenuSeparator />
+              <DropdownMenuLabel className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                Typography
+              </DropdownMenuLabel>
+              {THEME_FONTS.map((item) => (
+                <DropdownMenuItem
+                  key={item.id}
+                  onClick={() => setFont(item.id)}
+                  className="justify-between"
+                >
+                  <span className="flex items-center gap-2">
+                    <span
+                      className="w-5 text-center text-sm font-semibold"
+                      style={{ fontFamily: item.displayFamily }}
+                    >
+                      Aa
+                    </span>
+                    {item.label}
+                  </span>
+                  {font === item.id && <Check className="h-4 w-4 text-primary" />}
+                </DropdownMenuItem>
+              ))}
             </DropdownMenuContent>
           </DropdownMenu>
 
@@ -305,6 +327,25 @@ export default function Navbar() {
                       className="h-2.5 w-2.5 rounded-full"
                       style={{ backgroundColor: item.swatches.primary }}
                     />
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+              <div className="flex items-center gap-2">
+                {THEME_FONTS.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setFont(item.id)}
+                    aria-pressed={font === item.id}
+                    className={cn(
+                      'flex flex-1 items-center justify-center gap-1.5 rounded-lg border px-2 py-1.5 text-xs font-medium transition-colors',
+                      font === item.id
+                        ? 'border-primary bg-primary/10 text-foreground'
+                        : 'border-border/70 bg-card text-muted-foreground hover:text-foreground'
+                    )}
+                  >
+                    <span style={{ fontFamily: item.displayFamily }}>Aa</span>
                     {item.label}
                   </button>
                 ))}

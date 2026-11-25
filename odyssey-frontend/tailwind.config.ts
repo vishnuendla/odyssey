@@ -23,7 +23,7 @@ export default {
 		extend: {
 			fontFamily: {
 				sans: [
-					'"DM Sans"',
+					'var(--font-sans)',
 					'system-ui',
 					'-apple-system',
 					'BlinkMacSystemFont',
@@ -32,7 +32,7 @@ export default {
 					'sans-serif',
 				],
 				display: [
-					'"Fraunces"',
+					'var(--font-display)',
 					'"Iowan Old Style"',
 					'Georgia',
 					'serif',

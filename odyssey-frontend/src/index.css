@@ -54,6 +54,9 @@ blockquote,
   /* Default palette: Atlas — warm paper, deep espresso ink, coastal teal, terracotta. */
   :root,
   :root[data-palette='atlas'] {
+    --font-sans: 'Inter';
+    --font-display: 'Newsreader';
+
     --background: 40 24% 97%;
     --foreground: 24 14% 13%;
 
@@ -226,6 +229,20 @@ blockquote,
     --border: 220 8% 20.5%;
     --input: 220 8% 20.5%;
     --ring: 218 68% 64%;
+  }
+
+  /* Typography pairings: Editorial (default), Modern, Fieldbook. */
+  :root[data-font='editorial'] {
+    --font-sans: 'Inter';
+    --font-display: 'Newsreader';
+  }
+  :root[data-font='modern'] {
+    --font-sans: 'Inter';
+    --font-display: 'Plus Jakarta Sans';
+  }
+  :root[data-font='fieldbook'] {
+    --font-sans: 'Source Sans 3';
+    --font-display: 'Lora';
   }
 }
 
