@@ -13,10 +13,14 @@ import { useJournal } from '@/contexts/JournalContext';
 import Navbar from '@/components/layout/Navbar';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
+import { cn } from '@/lib/utils';
 import {
   Bookmark,
   BookOpen,
   Calendar,
+  ChevronLeft,
+  ChevronRight,
   Edit,
   Globe,
   MapPin,
@@ -50,6 +54,7 @@ const JournalView = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [reacting, setReacting] = useState<string | null>(null);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const { user, isAuthenticated } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
@@ -224,6 +229,21 @@ const JournalView = () => {
 
   // Reading progress across the article, shown as a thin fixed bar at the top.
   const [readingProgress, setReadingProgress] = useState(0);
+  const galleryImages = journal?.images ?? [];
+  const totalImages = galleryImages.length;
+
+  useEffect(() => {
+    if (lightboxIndex === null || totalImages <= 1) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'ArrowRight') {
+        setLightboxIndex((current) => (current === null ? null : (current + 1) % totalImages));
+      } else if (event.key === 'ArrowLeft') {
+        setLightboxIndex((current) => (current === null ? null : (current - 1 + totalImages) % totalImages));
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [lightboxIndex, totalImages]);
   useEffect(() => {
     const onScroll = () => {
       const article = document.getElementById('journal-article');
@@ -401,16 +421,22 @@ const JournalView = () => {
             )}
 
             <div className="mt-8">
-              {journal.images && journal.images.length > 0 && (
-                <div className="mb-8 overflow-hidden rounded-2xl border border-border/70 bg-secondary" style={{ boxShadow: 'var(--shadow-card)' }}>
+              {galleryImages.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setLightboxIndex(0)}
+                  aria-label={`View cover photo (${galleryImages.length} ${galleryImages.length === 1 ? 'photo' : 'photos'})`}
+                  className="group mb-8 block w-full cursor-zoom-in overflow-hidden rounded-2xl border border-border/70 bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  style={{ boxShadow: 'var(--shadow-card)' }}
+                >
                   <img
-                    src={journal.images[0]}
+                    src={galleryImages[0]}
                     alt={journal.title}
                     loading="eager"
                     decoding="async"
-                    className="h-64 w-full object-cover sm:h-80 md:h-[26rem]"
+                    className="h-64 w-full object-cover transition-transform duration-300 group-hover:scale-[1.015] sm:h-80 md:h-[26rem]"
                   />
-                </div>
+                </button>
               )}
 
               <div className="prose prose-neutral dark:prose-invert max-w-none prose-lg prose-p:leading-8 prose-a:text-primary">
@@ -419,18 +445,24 @@ const JournalView = () => {
                 ))}
               </div>
 
-              {journal.images && journal.images.length > 1 && (
+              {galleryImages.length > 1 && (
                 <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
-                  {journal.images.slice(1).map((image, index) => (
-                    <div key={index} className="aspect-square overflow-hidden rounded-xl border border-border/70 bg-secondary">
+                  {galleryImages.slice(1).map((image, index) => (
+                    <button
+                      key={index}
+                      type="button"
+                      onClick={() => setLightboxIndex(index + 1)}
+                      aria-label={`View photo ${index + 2} of ${galleryImages.length}`}
+                      className="group aspect-square cursor-zoom-in overflow-hidden rounded-xl border border-border/70 bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
                       <img
                         src={image}
                         alt={`${journal.title} - ${index + 2}`}
                         loading="lazy"
                         decoding="async"
-                        className="h-full w-full object-cover"
+                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                       />
-                    </div>
+                    </button>
                   ))}
                 </div>
               )}
@@ -491,6 +523,55 @@ const JournalView = () => {
           />
         </div>
       </main>
+
+      <Dialog open={lightboxIndex !== null} onOpenChange={(open) => !open && setLightboxIndex(null)}>
+        <DialogContent
+          className={cn(
+            'w-auto max-w-[92vw] border-0 bg-transparent p-0 shadow-none',
+            '[&>button]:right-2 [&>button]:top-2 [&>button]:rounded-full [&>button]:bg-black/60',
+            '[&>button]:p-2 [&>button]:text-white [&>button]:opacity-100 [&>button]:backdrop-blur',
+            '[&>button]:hover:bg-black/80 [&>button>svg]:h-5 [&>button>svg]:w-5',
+          )}
+        >
+          <DialogTitle className="sr-only">
+            {lightboxIndex !== null
+              ? `${journal.title} — photo ${lightboxIndex + 1} of ${totalImages}`
+              : 'Journal photo'}
+          </DialogTitle>
+          {lightboxIndex !== null && galleryImages[lightboxIndex] && (
+            <div className="relative flex items-center justify-center">
+              <img
+                src={galleryImages[lightboxIndex]}
+                alt={`${journal.title} — photo ${lightboxIndex + 1}`}
+                className="mx-auto max-h-[85vh] w-auto max-w-full rounded-xl bg-black/40 object-contain shadow-2xl ring-1 ring-white/15"
+              />
+              {totalImages > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => setLightboxIndex((lightboxIndex - 1 + totalImages) % totalImages)}
+                    aria-label="Previous photo"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-black/60 p-2 text-white backdrop-blur transition-colors hover:bg-black/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  >
+                    <ChevronLeft className="h-5 w-5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setLightboxIndex((lightboxIndex + 1) % totalImages)}
+                    aria-label="Next photo"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-black/60 p-2 text-white backdrop-blur transition-colors hover:bg-black/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  >
+                    <ChevronRight className="h-5 w-5" />
+                  </button>
+                  <div className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-black/65 px-3 py-1 text-xs font-medium text-white tabular-nums backdrop-blur">
+                    {lightboxIndex + 1} / {totalImages}
+                  </div>
+                </>
+              )}
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };
