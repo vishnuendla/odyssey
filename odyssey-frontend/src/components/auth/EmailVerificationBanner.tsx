@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
 import { authApi } from '@/services/api';
-import { MailWarning, CheckCircle2, Loader2, X } from 'lucide-react';
+import { WarningCircle, CheckCircle, CircleNotch, X } from '@phosphor-icons/react';
 
 const DISMISS_KEY = 'odyssey-verify-banner-dismissed';
 
@@ -71,9 +71,9 @@ const EmailVerificationBanner = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-sm">
         <div className="flex items-start sm:items-center gap-2.5 min-w-0">
           {sent ? (
-            <CheckCircle2 className="h-4 w-4 mt-0.5 sm:mt-0 flex-shrink-0 text-green-600 dark:text-green-400" />
+            <CheckCircle className="h-4 w-4 mt-0.5 sm:mt-0 flex-shrink-0 text-green-600 dark:text-green-400" />
           ) : (
-            <MailWarning className="h-4 w-4 mt-0.5 sm:mt-0 flex-shrink-0 text-primary" />
+            <WarningCircle className="h-4 w-4 mt-0.5 sm:mt-0 flex-shrink-0 text-primary" />
           )}
           <span className="min-w-0">
             {sent
@@ -91,7 +91,7 @@ const EmailVerificationBanner = () => {
           >
             {isSending ? (
               <>
-                <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" /> Sending...
+                <CircleNotch className="mr-1.5 h-3.5 w-3.5 animate-spin" /> Sending...
               </>
             ) : sent ? (
               'Sent'
@@ -111,7 +111,7 @@ const EmailVerificationBanner = () => {
             aria-label="Refresh verification status"
             title="Refresh verification status"
           >
-            <CheckCircle2 className="h-4 w-4" />
+            <CheckCircle className="h-4 w-4" />
           </Button>
           <Button
             type="button"

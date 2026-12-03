@@ -1,7 +1,7 @@
 
 import React from 'react';
 import { format } from 'date-fns';
-import { MapPin, Globe2, Lock } from 'lucide-react';
+import { MapPin, GlobeHemisphereWest, LockKey } from '@phosphor-icons/react';
 import { JournalEntry } from '@/types';
 import { useNavigate } from 'react-router-dom';
 import { Card, CardContent } from '@/components/ui/card';
@@ -82,7 +82,7 @@ const Timeline: React.FC<TimelineProps> = ({ journals }) => {
                 : 'bg-accent/15 text-accent'
             )}
           >
-            {journal.isPublic ? <Globe2 className="h-3 w-3" /> : <Lock className="h-3 w-3" />}
+            {journal.isPublic ? <GlobeHemisphereWest className="h-3 w-3" /> : <LockKey className="h-3 w-3" />}
             {journal.isPublic ? 'Public' : 'Private'}
           </span>
         </div>

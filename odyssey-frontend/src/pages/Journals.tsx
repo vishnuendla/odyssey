@@ -5,7 +5,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import AppPage from '@/components/layout/AppPage';
 import JournalList from '@/components/journals/JournalList';
 import { Button } from '@/components/ui/button';
-import { PlusCircle, Sparkles } from 'lucide-react';
+import { PlusCircle, Sparkle } from '@phosphor-icons/react';
 import ContentLoader from '@/components/shared/ContentLoader';
 import Onboarding from '@/components/onboarding/Onboarding';
 import { User } from '@/types';
@@ -61,7 +61,7 @@ const JournalsPage = () => {
           <>
             <Button variant="outline" asChild>
               <Link to="/ask">
-                <Sparkles className="h-4 w-4 mr-2" /> Ask your journal
+                <Sparkle className="h-4 w-4 mr-2" /> Ask your journal
               </Link>
             </Button>
             <Button asChild>

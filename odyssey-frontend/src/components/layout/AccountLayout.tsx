@@ -1,13 +1,13 @@
 import { NavLink } from 'react-router-dom';
-import { Shield, Settings, UserRound } from 'lucide-react';
+import { ShieldCheck, GearSix, UserCircle } from '@phosphor-icons/react';
 import { cn } from '@/lib/utils';
 import PageShell from '@/components/layout/PageShell';
 import PageHeader from '@/components/layout/PageHeader';
 
 const accountLinks = [
-  { to: '/profile', label: 'Profile', description: 'Public identity & travel stats', icon: UserRound },
-  { to: '/settings', label: 'Preferences', description: 'Theme, account & data', icon: Settings },
-  { to: '/security', label: 'Security', description: 'Password & sessions', icon: Shield },
+  { to: '/profile', label: 'Profile', description: 'Public identity & travel stats', icon: UserCircle },
+  { to: '/settings', label: 'Preferences', description: 'Theme, account & data', icon: GearSix },
+  { to: '/security', label: 'Security', description: 'Password & sessions', icon: ShieldCheck },
 ] as const;
 
 type AccountLayoutProps = {

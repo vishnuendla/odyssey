@@ -24,7 +24,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
-import { Loader2, MapPin, X, ImagePlus } from 'lucide-react';
+import { CircleNotch as Loader2, MapPin, X, Image as ImagePlus } from '@phosphor-icons/react';
 import { Icons } from '@/components/shared/Icons';
 
 const journalSchema = z.object({

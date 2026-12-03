@@ -4,7 +4,7 @@ import { journalApi } from '@/services/api';
 import { JournalEntry, User } from '@/types';
 import JournalCard from './JournalCard';
 import ContentLoader from '@/components/shared/ContentLoader';
-import { AlertCircle, BookOpen } from 'lucide-react';
+import { WarningCircle, BookOpenText } from '@phosphor-icons/react';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 
@@ -108,7 +108,7 @@ export default function JournalList({
     return (
       <div className="flex flex-col items-center justify-center gap-4 py-16 text-center">
         <div className="flex h-12 w-12 items-center justify-center rounded-full bg-secondary">
-          <AlertCircle className="h-5 w-5 text-muted-foreground" />
+          <WarningCircle weight="duotone" className="h-5 w-5 text-muted-foreground" />
         </div>
         <p className="text-muted-foreground">{error}</p>
         <Button onClick={() => window.location.reload()} variant="outline">
@@ -122,7 +122,7 @@ export default function JournalList({
     return (
       <div className="flex flex-col items-center justify-center gap-2 py-16 text-center">
         <div className="flex h-12 w-12 items-center justify-center rounded-full bg-secondary">
-          <BookOpen className="h-5 w-5 text-muted-foreground" />
+          <BookOpenText weight="duotone" className="h-5 w-5 text-muted-foreground" />
         </div>
         <p className="font-medium">Nothing here yet</p>
         <p className="max-w-md text-sm text-muted-foreground">{emptyMessage}</p>

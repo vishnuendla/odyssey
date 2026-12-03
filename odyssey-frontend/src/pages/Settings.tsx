@@ -10,7 +10,7 @@ import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { THEME_FONTS, THEME_PALETTES, useTheme } from '@/contexts/ThemeContext';
 import { ThemeMode } from '@/types';
-import { Check, MapPin, Monitor, Moon, Sun, UserRound, Shield, LogOut, Trash2, MailWarning, Loader2 } from 'lucide-react';
+import { Check, MapPin, Desktop, Moon, Sun, UserCircle, ShieldCheck, SignOut, Trash, WarningCircle, CircleNotch } from '@phosphor-icons/react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useToast } from '@/hooks/use-toast';
 import { authApi } from '@/services/api';
@@ -37,7 +37,7 @@ const Settings = () => {
   const themeOptions: { value: ThemeMode; label: string; hint: string; icon: React.ReactNode }[] = [
     { value: 'light', label: 'Light', hint: 'Bright paper for daytime reading', icon: <Sun className="h-4 w-4" /> },
     { value: 'dark', label: 'Dark', hint: 'Low-glare charcoal for night', icon: <Moon className="h-4 w-4" /> },
-    { value: 'system', label: 'System', hint: 'Match your device setting', icon: <Monitor className="h-4 w-4" /> },
+    { value: 'system', label: 'System', hint: 'Match your device setting', icon: <Desktop className="h-4 w-4" /> },
   ];
 
   const handleDeleteAccount = async (event: React.FormEvent) => {
@@ -295,7 +295,7 @@ const Settings = () => {
 
                 {!user.emailVerified && (
                   <Alert className="mt-4">
-                    <MailWarning className="h-4 w-4" />
+                    <WarningCircle className="h-4 w-4" />
                     <AlertDescription>
                       Your email is not verified. Publishing and commenting are locked until you confirm
                       the link sent to your inbox. Use the banner at the top of any page to resend it.
@@ -305,11 +305,11 @@ const Settings = () => {
               </CardContent>
               <CardFooter className="flex flex-col sm:flex-row items-start gap-2">
                 <Button variant="outline" onClick={() => navigate('/profile')}>
-                  <UserRound className="mr-2 h-4 w-4" />
+                  <UserCircle className="mr-2 h-4 w-4" />
                   Edit Profile
                 </Button>
                 <Button variant="outline" onClick={() => navigate('/security')}>
-                  <Shield className="mr-2 h-4 w-4" />
+                  <ShieldCheck className="mr-2 h-4 w-4" />
                   Password &amp; Sessions
                 </Button>
               </CardFooter>
@@ -327,7 +327,7 @@ const Settings = () => {
                   <div className="settings-row-control">
                     <Button variant="outline" asChild size="sm">
                       <Link to="/security">
-                        <Shield className="mr-2 h-4 w-4" />
+                        <ShieldCheck className="mr-2 h-4 w-4" />
                         Open security settings
                       </Link>
                     </Button>
@@ -339,7 +339,7 @@ const Settings = () => {
             <Card className="border-destructive/30">
               <CardHeader className="flex-row items-center gap-3 space-y-0">
                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-destructive/10">
-                  <Trash2 className="h-4 w-4 text-destructive" aria-hidden="true" />
+                  <Trash className="h-4 w-4 text-destructive" aria-hidden="true" />
                 </div>
                 <div className="flex flex-col gap-1">
                   <CardTitle className="text-destructive">Danger Zone</CardTitle>
@@ -350,7 +350,7 @@ const Settings = () => {
                 <div className="settings-row">
                   <div className="settings-row-label">
                     <span className="settings-row-title flex items-center gap-2">
-                      <LogOut className="h-4 w-4" aria-hidden="true" /> Logout
+                      <SignOut className="h-4 w-4" aria-hidden="true" /> Logout
                     </span>
                     <span className="settings-row-description">
                       Sign out from your current session
@@ -366,7 +366,7 @@ const Settings = () => {
                 <div className="settings-row">
                   <div className="settings-row-label">
                     <span className="settings-row-title flex items-center gap-2 text-destructive">
-                      <Trash2 className="h-4 w-4" aria-hidden="true" /> Delete Account
+                      <Trash className="h-4 w-4" aria-hidden="true" /> Delete Account
                     </span>
                     <span className="settings-row-description">
                       Permanently remove your account, journals, comments, and reactions.
@@ -417,7 +417,7 @@ const Settings = () => {
                       <Button type="submit" variant="destructive" disabled={isDeleting}>
                         {isDeleting ? (
                           <>
-                            <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Deleting...
+                            <CircleNotch className="mr-2 h-4 w-4 animate-spin" /> Deleting...
                           </>
                         ) : (
                           'Permanently delete account'

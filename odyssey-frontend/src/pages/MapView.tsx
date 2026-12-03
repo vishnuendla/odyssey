@@ -5,7 +5,7 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { ChevronLeft, ChevronRight, MapPin, X } from 'lucide-react';
+import { CaretLeft, CaretRight, MapPin, X } from '@phosphor-icons/react';
 import { useJournal } from '@/contexts/JournalContext';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
@@ -157,10 +157,10 @@ const MapViewPage = () => {
                       <h3 className="font-semibold text-base leading-snug line-clamp-2">{selectedJournal.title}</h3>
                       <div className="flex shrink-0 gap-1">
                         <Button size="icon" variant="ghost" onClick={selectPrevJournal} className="h-8 w-8" aria-label="Previous journal">
-                          <ChevronLeft className="h-4 w-4" />
+                          <CaretLeft className="h-4 w-4" />
                         </Button>
                         <Button size="icon" variant="ghost" onClick={selectNextJournal} className="h-8 w-8" aria-label="Next journal">
-                          <ChevronRight className="h-4 w-4" />
+                          <CaretRight className="h-4 w-4" />
                         </Button>
                       </div>
                     </div>

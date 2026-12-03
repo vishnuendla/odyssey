@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Flag, Loader2 } from 'lucide-react';
+import { Flag, CircleNotch } from '@phosphor-icons/react';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -117,7 +117,7 @@ export default function ReportDialog({ targetType, targetId, label = 'Report', i
         <DialogFooter>
           <Button variant="outline" onClick={() => setOpen(false)}>Cancel</Button>
           <Button onClick={submit} disabled={submitting}>
-            {submitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+            {submitting && <CircleNotch className="mr-2 h-4 w-4 animate-spin" />}
             Send report
           </Button>
         </DialogFooter>

@@ -1,14 +1,14 @@
 
 import React, { useState } from 'react';
-import { 
-  Share2, 
-  Copy, 
-  Facebook, 
-  Twitter, 
-  Mail, 
+import {
+  ShareNetwork,
+  Copy,
+  FacebookLogo,
+  TwitterLogo,
+  EnvelopeSimple,
   Check,
-  MessageSquare
-} from 'lucide-react';
+  ChatCircle,
+} from '@phosphor-icons/react';
 import {
   Popover,
   PopoverContent,
@@ -51,25 +51,25 @@ const ShareJournal: React.FC<ShareJournalProps> = ({ journalId, title }) => {
   const shareLinks = [
     {
       name: "Facebook",
-      icon: <Facebook className="h-4 w-4 mr-2" />,
+      icon: <FacebookLogo className="h-4 w-4 mr-2" />,
       url: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
       color: "text-white bg-[#3b5998] hover:bg-[#3b5998]/80"
     },
     {
       name: "Twitter",
-      icon: <Twitter className="h-4 w-4 mr-2" />,
+      icon: <TwitterLogo className="h-4 w-4 mr-2" />,
       url: `https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodeURIComponent(`📍 Travel Journal: ${title}\n🗺️ Explore this story now!`)}`,
       color: "text-white bg-[#1DA1F2] hover:bg-[#1DA1F2]/80"
     },
     {
       name: "WhatsApp",
-      icon: <MessageSquare className="h-4 w-4 mr-2" />,
+      icon: <ChatCircle className="h-4 w-4 mr-2" />,
       url: `https://api.whatsapp.com/send?text=${encodeURIComponent(`📌 *${title}*\n🌍 A travel experience worth checking:\n${journalUrl}`)}`,
       color: "text-white bg-[#25D366] hover:bg-[#25D366]/80"
     },
     {
       name: "Email",
-      icon: <Mail className="h-4 w-4 mr-2" />,
+      icon: <EnvelopeSimple className="h-4 w-4 mr-2" />,
       url: `mailto:?subject=${encodedTitle}&body=${encodeURIComponent(`I found this travel journal: ${journalUrl}\n\nLet me know what you think.`)}`,
       color: "bg-secondary text-secondary-foreground hover:bg-secondary/80"
     }
@@ -80,7 +80,7 @@ const ShareJournal: React.FC<ShareJournalProps> = ({ journalId, title }) => {
     <Popover>
       <PopoverTrigger asChild>
         <Button variant="outline" size="sm" className="flex items-center gap-1">
-          <Share2 className="h-4 w-4 mr-1" /> Share
+          <ShareNetwork className="h-4 w-4 mr-1" /> Share
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-80">

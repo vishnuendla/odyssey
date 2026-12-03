@@ -3,7 +3,7 @@ import { JournalEntry } from '@/types';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { Button } from '@/components/ui/button';
-import { RefreshCcw } from 'lucide-react';
+import { ArrowsClockwise } from '@phosphor-icons/react';
 
 // Fix for default marker icons in Leaflet with Next.js
 delete (L.Icon.Default.prototype as unknown as Record<string, unknown>)._getIconUrl;
@@ -275,7 +275,7 @@ export default function InteractiveMap({ journals, onJournalSelect, selectedJour
         aria-label="Reset map view"
         title="Reset map view"
       >
-        <RefreshCcw className="h-4 w-4" />
+        <ArrowsClockwise className="h-4 w-4" />
       </Button>
     </div>
   );

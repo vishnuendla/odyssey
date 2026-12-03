@@ -4,7 +4,7 @@ import AppPage from '@/components/layout/AppPage';
 import JournalList from '@/components/journals/JournalList';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { ChevronLeft, ChevronRight, Search, X } from 'lucide-react';
+import { CaretLeft, CaretRight, MagnifyingGlass, X } from '@phosphor-icons/react';
 import { journalApi } from '@/services/api';
 import { useAuth } from '@/contexts/AuthContext';
 import ContentLoader from '@/components/shared/ContentLoader';
@@ -257,7 +257,7 @@ const ExplorePage = () => {
           <div className="flex flex-col gap-2 lg:flex-row lg:items-center">
             <div className="flex-1">
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
+                <MagnifyingGlass className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
                 <Input
                   placeholder="Search journals..."
                   value={searchTerm}
@@ -345,7 +345,7 @@ const ExplorePage = () => {
                   onClick={() => setPage((current) => Math.max(0, current - 1))}
                   disabled={page === 0 || isLoading}
                 >
-                  <ChevronLeft className="mr-1 h-4 w-4" /> Previous
+                  <CaretLeft className="mr-1 h-4 w-4" /> Previous
                 </Button>
                 <span className="text-sm text-muted-foreground" aria-current="page">
                   {page + 1} / {totalPages}
@@ -356,7 +356,7 @@ const ExplorePage = () => {
                   onClick={() => setPage((current) => Math.min(totalPages - 1, current + 1))}
                   disabled={page >= totalPages - 1 || isLoading}
                 >
-                  Next <ChevronRight className="ml-1 h-4 w-4" />
+                  Next <CaretRight className="ml-1 h-4 w-4" />
                 </Button>
               </nav>
             )}

@@ -1,6 +1,6 @@
 
 import { Link } from 'react-router-dom';
-import { Mail, Github } from 'lucide-react';
+import { EnvelopeSimple, GithubLogo } from '@phosphor-icons/react';
 import LogoMark from '@/components/brand/LogoMark';
 
 export default function Footer() {
@@ -76,7 +76,7 @@ export default function Footer() {
                 className="flex h-9 w-9 items-center justify-center rounded-full bg-background text-muted-foreground transition-colors hover:text-primary"
                 aria-label="Email"
               >
-                <Mail className="h-4 w-4" />
+                <EnvelopeSimple className="h-4 w-4" />
                 <span className="sr-only">Email</span>
               </a>
               <a
@@ -86,7 +86,7 @@ export default function Footer() {
                 className="flex h-9 w-9 items-center justify-center rounded-full bg-background text-muted-foreground transition-colors hover:text-primary"
                 aria-label="GitHub"
               >
-                <Github className="h-4 w-4" />
+                <GithubLogo className="h-4 w-4" />
                 <span className="sr-only">GitHub</span>
               </a>
             </div>

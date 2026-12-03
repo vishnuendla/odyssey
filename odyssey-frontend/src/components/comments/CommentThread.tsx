@@ -2,13 +2,13 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { RefObject } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  ImagePlus,
-  Loader2,
-  MessageCircle,
+  Image as ImagePlus,
+  CircleNotch as Loader2,
+  ChatCircle as MessageCircle,
   Play,
-  Trash2,
+  Trash as Trash2,
   X,
-} from 'lucide-react';
+} from '@phosphor-icons/react';
 import type { Comment, CommentAttachment, CommentMediaType, User } from '@/types';
 import {
   COMMENT_MEDIA_ACCEPT,

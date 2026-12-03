@@ -1,7 +1,7 @@
 import React, { memo, useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { formatDistanceToNow } from 'date-fns';
-import { Bookmark, Heart, MessageCircle, MapPin } from 'lucide-react';
+import { BookmarkSimple, Heart, ChatCircle, MapPin } from '@phosphor-icons/react';
 import OptimizedImage from '@/components/ui/OptimizedImage';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/contexts/AuthContext';
@@ -91,7 +91,7 @@ const JournalCard = memo(({
             aria-label={bookmarked ? 'Remove bookmark' : 'Save journal'}
             className="absolute right-3 top-3 z-10 h-8 w-8 rounded-full border bg-background/90 shadow-sm backdrop-blur-sm transition-opacity group-hover:bg-background"
           >
-            <Bookmark className={`h-4 w-4 ${bookmarked ? 'fill-current text-primary' : ''}`} />
+            <BookmarkSimple weight={bookmarked ? 'fill' : 'regular'} className={`h-4 w-4 ${bookmarked ? 'text-primary' : ''}`} />
           </Button>
           {journal.location && masonry && (
             <>
@@ -157,7 +157,7 @@ const JournalCard = memo(({
                 {reactionCount}
               </span>
               <span className="flex items-center gap-1.5">
-                <MessageCircle className="h-4 w-4" />
+                <ChatCircle className="h-4 w-4" />
                 {commentCount}
               </span>
             </div>

@@ -1,8 +1,8 @@
 
-import { Loader2 } from "lucide-react";
+import { CircleNotch } from "@phosphor-icons/react";
 
 export const Icons = {
-  spinner: Loader2,
+  spinner: CircleNotch,
   google: (props: React.SVGProps<SVGSVGElement>) => (
     <svg {...props} viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
       <path d="M21.35 11.1h-9.17v2.98h5.27c-.23 1.24-1.39 3.65-5.27 3.65-3.17 0-5.76-2.62-5.76-5.85s2.59-5.85 5.76-5.85c1.81 0 3.02.77 3.72 1.43l2.54-2.47C16.13 3.99 14.3 3 12.18 3 6.99 3 2.82 7.16 2.82 12.35s4.17 9.35 9.36 9.35c5.39 0 8.96-3.77 8.96-9.09 0-.61-.07-1.21-.19-1.76z" />

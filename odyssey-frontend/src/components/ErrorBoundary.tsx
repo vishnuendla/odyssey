@@ -1,6 +1,6 @@
 import { Component, ErrorInfo, ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
-import { AlertCircle } from 'lucide-react';
+import { WarningCircle } from '@phosphor-icons/react';
 
 interface Props {
   children: ReactNode;
@@ -36,7 +36,7 @@ export class ErrorBoundary extends Component<Props, State> {
         <div className="min-h-screen flex items-center justify-center bg-background">
           <div className="max-w-md w-full p-6 space-y-4">
             <div className="flex items-center justify-center text-destructive">
-              <AlertCircle className="h-12 w-12" />
+              <WarningCircle weight="duotone" className="h-12 w-12" />
             </div>
             <h2 className="text-2xl font-semibold text-center">Something went wrong</h2>
             <p className="text-muted-foreground text-center">
