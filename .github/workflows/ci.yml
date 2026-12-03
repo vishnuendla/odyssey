@@ -68,7 +68,7 @@ jobs:
       - name: Apply every migration to a fresh database
         run: |
           set -euo pipefail
-          for file in odyssey-backend/src/main/resources/db/migration/V*.sql; do
+          for file in $(ls odyssey-backend/src/main/resources/db/migration/V*.sql | sort -V); do
             echo "Applying $file"
             mysql --host=127.0.0.1 --user=root --password=root odyssey_db < "$file"
           done
