@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
-import { MapPin, Calendar } from 'lucide-react';
+import { MapPin, CalendarBlank } from '@phosphor-icons/react';
 import { useAuth } from '@/contexts/AuthContext';
 
 export default function Hero() {
@@ -49,11 +49,11 @@ export default function Hero() {
                 <div className="min-w-0 space-y-1.5">
                   <div className="flex items-center gap-3 text-xs text-muted-foreground">
                     <span className="inline-flex items-center gap-1 font-medium text-primary">
-                      <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                      <MapPin weight="fill" className="h-3.5 w-3.5" aria-hidden="true" />
                       Amalfi Coast, Italy
                     </span>
                     <span className="inline-flex items-center gap-1">
-                      <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+                      <CalendarBlank className="h-3.5 w-3.5" aria-hidden="true" />
                       Day 4 · 6 photos
                     </span>
                   </div>

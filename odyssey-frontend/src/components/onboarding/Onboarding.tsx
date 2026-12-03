@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { CheckCircle2, Circle, Compass, MapPin, PenLine, Sparkles, UserRound } from 'lucide-react';
+import { CheckCircle, Circle, Compass, MapPin, PencilLine, Sparkle, UserCircle } from '@phosphor-icons/react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/contexts/AuthContext';
@@ -18,7 +18,7 @@ const Onboarding = ({ hasJournals }: OnboardingProps) => {
       done: Boolean(user?.avatar && user?.bio),
       href: '/profile',
       action: 'Edit profile',
-      icon: UserRound,
+      icon: UserCircle,
     },
     {
       title: 'Write your first journal',
@@ -26,7 +26,7 @@ const Onboarding = ({ hasJournals }: OnboardingProps) => {
       done: hasJournals,
       href: '/create',
       action: 'Create journal',
-      icon: PenLine,
+      icon: PencilLine,
     },
     {
       title: 'Explore other travellers',
@@ -52,7 +52,7 @@ const Onboarding = ({ hasJournals }: OnboardingProps) => {
     <Card className="mb-8 overflow-hidden border-primary/20">
       <CardHeader className="bg-primary/5 pb-4">
         <CardTitle className="flex items-center gap-2 text-lg">
-          <Sparkles className="h-5 w-5 text-primary" /> Welcome to Odyssey
+          <Sparkle weight="duotone" className="h-5 w-5 text-primary" /> Welcome to Odyssey
         </CardTitle>
         <p className="text-sm text-muted-foreground">
           {completed} of {steps.length} steps done. A few quick steps to get the most out of your journal.
@@ -64,7 +64,7 @@ const Onboarding = ({ hasJournals }: OnboardingProps) => {
           return (
             <div key={step.title} className="flex items-start gap-3 rounded-lg border p-3">
               {step.done ? (
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+                <CheckCircle weight="fill" className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
               ) : (
                 <Circle className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground" />
               )}

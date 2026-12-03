@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { Check, Monitor, Moon, Sun } from 'lucide-react';
+import { Check, Desktop, Moon, Sun } from '@phosphor-icons/react';
 import LogoMark from '@/components/brand/LogoMark';
 import { useAuth } from '@/contexts/AuthContext';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -31,7 +31,7 @@ const mobileLink = ({ isActive }: { isActive: boolean }) =>
 const MODE_OPTIONS: Array<{ value: ThemeMode; label: string; icon: typeof Sun }> = [
   { value: 'light', label: 'Light', icon: Sun },
   { value: 'dark', label: 'Dark', icon: Moon },
-  { value: 'system', label: 'System', icon: Monitor },
+  { value: 'system', label: 'System', icon: Desktop },
 ];
 
 export default function Navbar() {

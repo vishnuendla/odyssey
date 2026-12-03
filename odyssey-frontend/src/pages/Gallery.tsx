@@ -4,7 +4,7 @@ import AppPage from '@/components/layout/AppPage';
 import OptimizedImage from '@/components/ui/OptimizedImage';
 import { Button } from '@/components/ui/button';
 import ContentLoader from '@/components/shared/ContentLoader';
-import { Image as ImageIcon } from 'lucide-react';
+import { Images } from '@phosphor-icons/react';
 import { journalApi } from '@/services/api';
 import { readListCache, writeListCache } from '@/lib/listCache';
 import { JournalEntry } from '@/types';
@@ -67,7 +67,7 @@ const GalleryPage = () => {
       ) : items.length === 0 ? (
         <div className="flex flex-col items-center justify-center gap-2 py-16 text-center">
           <div className="flex h-12 w-12 items-center justify-center rounded-full bg-secondary">
-            <ImageIcon className="h-5 w-5 text-muted-foreground" />
+            <Images weight="duotone" className="h-5 w-5 text-muted-foreground" />
           </div>
           <p className="font-medium">No photos yet</p>
           <p className="text-sm text-muted-foreground">

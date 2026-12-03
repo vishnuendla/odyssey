@@ -19,7 +19,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Card, CardContent } from '@/components/ui/card';
-import { Camera, MapPin, Mail, Calendar, Check, X, BookOpen, Globe, Camera as CameraIcon, FileText, Route, Tag } from 'lucide-react';
+import { Camera, MapPin, EnvelopeSimple, CalendarBlank, Check, X, BookOpenText, GlobeHemisphereWest, FileText, Path, Tag } from '@phosphor-icons/react';
 import { useToast } from '@/hooks/use-toast';
 import { authApi, statsApi } from '@/services/api';
 import type { UserStats } from '@/types';
@@ -173,11 +173,11 @@ const Profile = () => {
                   </span>
                 )}
                 <span className="flex items-center gap-1.5">
-                  <Mail className="h-4 w-4" aria-hidden="true" />
+                  <EnvelopeSimple className="h-4 w-4" aria-hidden="true" />
                   {user.email}
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <Calendar className="h-4 w-4" aria-hidden="true" />
+                  <CalendarBlank className="h-4 w-4" aria-hidden="true" />
                   Joined {new Date(user.createdAt).toLocaleDateString()}
                 </span>
               </div>
@@ -201,12 +201,12 @@ const Profile = () => {
             </div>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
               {[
-                { icon: BookOpen, label: 'Journals', value: stats.journals.toLocaleString() },
-                { icon: Globe, label: 'Countries', value: stats.countries.toLocaleString() },
+                { icon: BookOpenText, label: 'Journals', value: stats.journals.toLocaleString() },
+                { icon: GlobeHemisphereWest, label: 'Countries', value: stats.countries.toLocaleString() },
                 { icon: MapPin, label: 'Cities', value: stats.cities.toLocaleString() },
-                { icon: CameraIcon, label: 'Photos', value: stats.photos.toLocaleString() },
+                { icon: Camera, label: 'Photos', value: stats.photos.toLocaleString() },
                 { icon: FileText, label: 'Words', value: stats.words.toLocaleString() },
-                { icon: Route, label: 'Km travelled', value: stats.kilometres.toLocaleString(undefined, { maximumFractionDigits: 1 }) },
+                { icon: Path, label: 'Km travelled', value: stats.kilometres.toLocaleString(undefined, { maximumFractionDigits: 1 }) },
               ].map(({ icon: Icon, label, value }) => (
                 <div key={label} className="stat-tile">
                   <span className="stat-tile-value">{value}</span>

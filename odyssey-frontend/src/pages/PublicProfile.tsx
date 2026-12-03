@@ -6,7 +6,7 @@ import JournalList from '@/components/journals/JournalList';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Calendar, MapPin, User as UserIcon, Users, BookOpen } from 'lucide-react';
+import { CalendarBlank, MapPin, User as UserIcon, Users, BookOpenText } from '@phosphor-icons/react';
 import { accountApi, ApiError } from '@/services/api';
 import { JournalEntry, User } from '@/types';
 import FollowButton from '@/components/social/FollowButton';
@@ -151,7 +151,7 @@ const PublicProfile = () => {
                 )}
                 {profile.createdAt && (
                   <span className="flex items-center gap-1.5">
-                    <Calendar className="h-4 w-4" aria-hidden="true" />
+                    <CalendarBlank className="h-4 w-4" aria-hidden="true" />
                     Joined {new Date(profile.createdAt).toLocaleDateString()}
                   </span>
                 )}
@@ -169,7 +169,7 @@ const PublicProfile = () => {
             <div className="stat-tile">
               <span className="stat-tile-value">{journalsCount.toLocaleString()}</span>
               <span className="stat-tile-label flex items-center gap-1.5">
-                <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+                <BookOpenText className="h-3.5 w-3.5" aria-hidden="true" />
                 Journals
               </span>
             </div>

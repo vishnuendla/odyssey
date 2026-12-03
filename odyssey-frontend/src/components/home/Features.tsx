@@ -1,41 +1,41 @@
 import {
   MapPin,
-  Lock,
-  Share2,
-  Route,
+  LockKey,
+  ShareNetwork,
+  Path,
   Camera,
-  MessageSquareHeart
-} from 'lucide-react';
+  ChatTeardropDots
+} from '@phosphor-icons/react';
 import type { ReactNode } from 'react';
 
 const features: Array<{ icon: ReactNode; title: string; description: string }> = [
   {
-    icon: <MapPin className="h-5 w-5" />,
+    icon: <MapPin weight="duotone" className="h-5 w-5 text-primary" />,
     title: 'Places on the map',
     description: 'Tag where each entry happened and follow your route across an interactive map.'
   },
   {
-    icon: <Lock className="h-5 w-5" />,
+    icon: <LockKey weight="duotone" className="h-5 w-5 text-primary" />,
     title: 'Public or private',
     description: 'Every journal is yours to share or keep for yourself. Nothing goes public by accident.'
   },
   {
-    icon: <Share2 className="h-5 w-5" />,
+    icon: <ShareNetwork weight="duotone" className="h-5 w-5 text-primary" />,
     title: 'Share a story',
     description: 'Send a public entry to anyone by link; they read it without an account.'
   },
   {
-    icon: <Route className="h-5 w-5" />,
+    icon: <Path weight="duotone" className="h-5 w-5 text-primary" />,
     title: 'Timeline',
     description: 'Your journeys, in order, from the first trip to the last one.'
   },
   {
-    icon: <Camera className="h-5 w-5" />,
+    icon: <Camera weight="duotone" className="h-5 w-5 text-primary" />,
     title: 'Photo galleries',
     description: 'Attach photos to an entry and browse them all in one gallery.'
   },
   {
-    icon: <MessageSquareHeart className="h-5 w-5" />,
+    icon: <ChatTeardropDots weight="duotone" className="h-5 w-5 text-primary" />,
     title: 'Reactions and comments',
     description: 'Answer other travellers right under their stories.'
   }

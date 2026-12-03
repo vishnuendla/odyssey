@@ -18,7 +18,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Switch } from '@/components/ui/switch';
 import { Icons } from '@/components/shared/Icons';
-import { MapPin, X, ImagePlus, ChevronLeft } from 'lucide-react';
+import { MapPin, X, Image as ImagePlus, CaretLeft as ChevronLeft } from '@phosphor-icons/react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Location } from '@/types';
 import { journalApi, MAX_FILES_PER_UPLOAD, MAX_FILE_SIZE } from '@/services/api';

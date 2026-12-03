@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Bell, CheckCheck, Loader2 } from 'lucide-react';
+import { Bell, Checks, CircleNotch } from '@phosphor-icons/react';
 import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -86,13 +86,13 @@ export default function NotificationBell() {
         <div className="flex items-center justify-between border-b px-4 py-3">
           <p className="text-sm font-semibold">Notifications</p>
           <Button variant="ghost" size="sm" onClick={handleMarkAll} className="h-7 text-xs">
-            <CheckCheck className="mr-1 h-3.5 w-3.5" /> Mark all read
+            <Checks className="mr-1 h-3.5 w-3.5" /> Mark all read
           </Button>
         </div>
         <ScrollArea className="max-h-80">
           {loading && items.length === 0 ? (
             <div className="flex items-center justify-center p-6 text-sm text-muted-foreground">
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Loading...
+              <CircleNotch className="mr-2 h-4 w-4 animate-spin" /> Loading...
             </div>
           ) : items.length === 0 ? (
             <p className="p-6 text-center text-sm text-muted-foreground">

@@ -2,7 +2,7 @@ import PageShell from '@/components/layout/PageShell';
 import AuthSplitLayout from '@/components/layout/AuthSplitLayout';
 import RegisterForm from '@/components/auth/RegisterForm';
 import LogoMark from '@/components/brand/LogoMark';
-import { MapPin, BookOpen, Camera } from 'lucide-react';
+import { MapPin, BookOpenText, Camera } from '@phosphor-icons/react';
 
 const brandFeatures = [
   {
@@ -11,7 +11,7 @@ const brandFeatures = [
     description: 'Pin cities, trails and quiet corners as the journey unfolds.',
   },
   {
-    icon: BookOpen,
+    icon: BookOpenText,
     title: 'Entries that read like stories',
     description: 'Write day by day, and let the whole trip become a narrative.',
   },

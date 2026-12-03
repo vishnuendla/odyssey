@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { cn } from '@/lib/utils';
 import { Skeleton } from '@/components/ui/skeleton';
-import { AlertCircle } from 'lucide-react';
+import { WarningCircle } from '@phosphor-icons/react';
 
 interface OptimizedImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   src: string;
@@ -97,7 +97,7 @@ const OptimizedImage: React.FC<OptimizedImageProps> = ({
           className
         )}
       >
-        <AlertCircle className="h-8 w-8 text-muted-foreground" />
+        <WarningCircle weight="duotone" className="h-8 w-8 text-muted-foreground" />
         <span className="sr-only">Failed to load image</span>
       </div>
     );

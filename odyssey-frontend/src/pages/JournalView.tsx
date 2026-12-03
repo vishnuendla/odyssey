@@ -16,17 +16,17 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { cn } from '@/lib/utils';
 import {
-  Bookmark,
-  BookOpen,
-  Calendar,
-  ChevronLeft,
-  ChevronRight,
-  Edit,
-  Globe,
+  BookmarkSimple,
+  BookOpenText,
+  CalendarBlank,
+  CaretLeft,
+  CaretRight,
+  PencilSimple,
+  GlobeHemisphereWest,
   MapPin,
-  MessageCircle,
+  ChatCircle,
   Trash,
-} from 'lucide-react';
+} from '@phosphor-icons/react';
 
 /** Every reaction the API accepts, with the glyph shown in the footer. */
 const REACTIONS = [
@@ -288,7 +288,7 @@ const JournalView = () => {
         <main className="container mx-auto px-4 py-8">
           <div className="flex flex-col items-center justify-center py-12 min-h-[50vh] text-center">
             <div className="flex h-12 w-12 items-center justify-center rounded-full bg-secondary">
-              <BookOpen className="h-5 w-5 text-muted-foreground" />
+              <BookOpenText weight="duotone" className="h-5 w-5 text-muted-foreground" />
             </div>
             <h1 className="mt-4 text-2xl font-semibold tracking-tight">Journal not found</h1>
             <p className="mt-1 mb-6 text-sm text-muted-foreground max-w-md">
@@ -335,7 +335,7 @@ const JournalView = () => {
                   <>
                     <Button variant="outline" size="sm" asChild>
                       <Link to={`/journal/edit/${journal.id}`}>
-                        <Edit className="h-4 w-4 mr-2" /> Edit
+                        <PencilSimple className="h-4 w-4 mr-2" /> Edit
                       </Link>
                     </Button>
                     <Button variant="destructive" size="sm" onClick={handleDeleteJournal}>
@@ -345,7 +345,7 @@ const JournalView = () => {
                 )}
                 {isAuthenticated && journal.isPublic && (
                   <Button variant="outline" size="sm" onClick={handleToggleBookmark}>
-                    <Bookmark className={`h-4 w-4 mr-2 ${journal.bookmarked ? 'fill-current' : ''}`} />
+                    <BookmarkSimple weight={journal.bookmarked ? 'fill' : 'regular'} className={`h-4 w-4 mr-2 ${journal.bookmarked ? 'text-primary' : ''}`} />
                     {journal.bookmarked ? 'Saved' : 'Save'}
                   </Button>
                 )}
@@ -385,17 +385,17 @@ const JournalView = () => {
                 />
               </div>
               <div className="flex items-center gap-1.5">
-                <Calendar className="h-4 w-4" />
+                <CalendarBlank className="h-4 w-4" />
                 <span>{formattedDate}</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <BookOpen className="h-4 w-4" />
+                <BookOpenText className="h-4 w-4" />
                 <span>
                   {readingMinutes} min read · {wordCount.toLocaleString()} words
                 </span>
               </div>
               <div className="flex items-center gap-1.5">
-                <Globe className="h-4 w-4" />
+                <GlobeHemisphereWest className="h-4 w-4" />
                 <span>{journal.hidden ? 'Under review' : journal.isPublic ? 'Public' : 'Private'}</span>
               </div>
               {journal.location && (
@@ -493,7 +493,7 @@ const JournalView = () => {
                     );
                   })}
                   <span className="flex items-center gap-1.5 px-2 text-sm text-muted-foreground">
-                    <MessageCircle className="h-4 w-4" /> {journal.comments?.length ?? 0}
+                    <ChatCircle className="h-4 w-4" /> {journal.comments?.length ?? 0}
                   </span>
                 </div>
 
@@ -553,7 +553,7 @@ const JournalView = () => {
                     aria-label="Previous photo"
                     className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-black/60 p-2 text-white backdrop-blur transition-colors hover:bg-black/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                   >
-                    <ChevronLeft className="h-5 w-5" />
+                    <CaretLeft className="h-5 w-5" />
                   </button>
                   <button
                     type="button"
@@ -561,7 +561,7 @@ const JournalView = () => {
                     aria-label="Next photo"
                     className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-black/60 p-2 text-white backdrop-blur transition-colors hover:bg-black/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                   >
-                    <ChevronRight className="h-5 w-5" />
+                    <CaretRight className="h-5 w-5" />
                   </button>
                   <div className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-black/65 px-3 py-1 text-xs font-medium text-white tabular-nums backdrop-blur">
                     {lightboxIndex + 1} / {totalImages}

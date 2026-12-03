@@ -7,7 +7,7 @@ import Timeline from '@/components/timeline/Timeline';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
-import { Map, BookOpen } from 'lucide-react';
+import { MapTrifold, BookOpenText } from '@phosphor-icons/react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useToast } from '@/hooks/use-toast';
 
@@ -45,7 +45,7 @@ const TimelinePage = () => {
             <>
               <Button asChild variant="outline">
                 <Link to="/map">
-                  <Map className="mr-2 h-4 w-4" />
+                  <MapTrifold className="mr-2 h-4 w-4" />
                   View on Map
                 </Link>
               </Button>
@@ -79,7 +79,7 @@ const TimelinePage = () => {
         ) : (
           <div className="flex flex-col items-center py-16 text-center">
             <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-secondary">
-              <BookOpen className="h-5 w-5 text-muted-foreground" />
+              <BookOpenText weight="duotone" className="h-5 w-5 text-muted-foreground" />
             </div>
             <h3 className="text-lg font-semibold mb-1">No travel journals yet</h3>
             <p className="mb-6 text-sm text-muted-foreground">
